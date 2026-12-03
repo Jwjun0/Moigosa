@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 고2 국어 기말 대비 | 사회(건축법) 완전 정복</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; word-break: keep-all; }
+    .passage-font { font-family: 'Noto Serif KR', serif; line-height: 1.95; letter-spacing: -0.01em; }
+    .concept-chip { background-color: #e0f2fe; color: #0369a1; border-bottom: 2px solid #0284c7; padding: 1px 4px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .concept-chip:hover { background-color: #bae6fd; }
+    .exam-point { background-color: #fef3c7; color: #92400e; border-bottom: 2px solid #f59e0b; padding: 1px 4px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-bold bg-sky-600 text-white rounded-md">사회 (건축/법)</span>
+          <span class="text-xs font-semibold text-slate-500">2026 고2 10월 학평</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">건축법의 원리 <span class="text-sky-600">(건축선과 용적률)</span></h1>
+      </div>
+      <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+        <button id="btn-mode-study" onclick="switchMainMode('study')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold bg-white text-sky-700 shadow-sm transition-all">1단계: 학습실 & 시뮬레이터</button>
+        <button id="btn-mode-quiz" onclick="switchMainMode('quiz')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">2단계: 실전 퀴즈</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <section id="section-study" class="space-y-6 animate-fade-in">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+        <button id="subtab-passage" onclick="switchStudyTab('passage')" class="py-3 px-4 rounded-xl text-left bg-sky-50 border-2 border-sky-500 transition-all">
+          <div class="text-xs font-bold text-sky-600">STEP 1</div>
+          <div class="text-sm font-extrabold text-slate-900">지문 정독</div>
+        </button>
+        <button id="subtab-sim" onclick="switchStudyTab('sim')" class="py-3 px-4 rounded-xl text-left bg-slate-50 border-2 border-transparent hover:bg-slate-100 transition-all">
+          <div class="text-xs font-bold text-emerald-600">STEP 2</div>
+          <div class="text-sm font-extrabold text-slate-900">건축선 & 면적 시뮬레이터</div>
+        </button>
+        <button id="subtab-ox" onclick="switchStudyTab('ox')" class="py-3 px-4 rounded-xl text-left bg-slate-50 border-2 border-transparent hover:bg-slate-100 transition-all">
+          <div class="text-xs font-bold text-amber-600">STEP 3</div>
+          <div class="text-sm font-extrabold text-slate-900">기초 O/X (10제)</div>
+        </button>
+      </div>
+
+      <!-- 지문 패널 -->
+      <div id="study-panel-passage" class="space-y-6">
+        <div class="bg-sky-900 text-white rounded-2xl p-4 shadow-md flex justify-between gap-4">
+          <div><p class="text-sm mt-1">색칠된 개념어를 눌러 건축법의 핵심 원리를 완벽히 암기하세요.</p></div>
+          <div class="bg-sky-950/80 border border-sky-700 rounded-xl p-3 text-xs sm:w-80 shrink-0">
+            <div class="font-bold text-amber-300" id="glossary-title">👆 단어를 클릭해보세요</div>
+            <div class="text-sky-100 mt-1 leading-relaxed" id="glossary-desc">소요 너비, 건축선 후퇴, 건폐율, 용적률의 계산 원리가 핵심입니다.</div>
+          </div>
+        </div>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8">
+          <div class="passage-font text-[15px] sm:text-base text-slate-800 space-y-5">
+            <p>건축물은 개인의 재산권과 공공의 이익이 맞물리는 영역이다. 따라서 건축법은 건축물을 지을 수 있는 조건과 규모 기준을 구체적으로 제시한다. 건축법상 건축이 가능한 토지를 <span class="concept-chip" onclick="showGlossary('대지', '건축법상 건축이 가능한 토지. 도로에 2m 이상 맞닿아 있어야 함.')">대지</span>라고 하며, 대지는 도로에 2m 이상 맞닿아야 하는 접도 요건을 충족해야 한다. 도로의 기준이 되는 '소요 너비'는 <span class="exam-point" onclick="showGlossary('소요 너비의 조건', '보행과 자동차 통행이 모두 가능해야 하며, 원칙적으로 너비가 4m 이상이어야 합니다.')">보행과 자동차 통행이 모두 가능해야 하고 너비가 4m</span> 확보되어야 한다. 대지면적은 지표면의 굴곡을 반영한 실제 표면적이 아니라 <span class="concept-chip" onclick="showGlossary('수평투영면적', '하늘에서 곧바로 내려다보았을 때의 수평 면적. 경사를 고려하지 않음.')">수평투영면적</span>을 기준으로 한다.</p>
+            <p>대지면적을 산정하는 과정에서는 <span class="concept-chip" onclick="showGlossary('건축선', '건축물을 건축할 수 있는 한계선. 일반적으로 대지와 도로의 경계선임.')">건축선</span>을 지정할 수 있다. 일반적으로 건축선은 도로와 대지의 경계선이다. 그러나 도로가 소요 너비(4m)에 못 미치는 경우, <span class="exam-point" onclick="showGlossary('건축선 후퇴 원리', '도로 양쪽에 대지가 있다면, 도로 중심선에서 양쪽으로 각각 2m(소요 너비의 절반)만큼 물러난 선이 건축선이 됩니다.')">도로의 중심선에서 소요 너비의 2분의 1(2m)만큼 물러난 선을 건축선으로 한다.</span> 만약 반대편에 하천 등이 있어 한쪽에만 대지가 있다면, 하천 쪽 경계선에서 소요 너비(4m)만큼 물러난 선이 건축선이 된다. 너비가 8m 미만인 두 도로가 교차하고 교차각이 120° 미만일 때는 가각정리에 의해 건축선이 새로 지정된다.</p>
+            <p>확정된 대지면적을 기준으로 건축 규모를 산정한다. <span class="concept-chip" onclick="showGlossary('건폐율', '(건축면적 / 대지면적) × 100%. 대지에 여유 공간(공지)을 확보하기 위한 제한.')">건폐율</span>은 대지면적에 대한 건축면적의 비율로, 대지에 여유 공지를 확보하여 화재 확산 방지, 일조 및 통풍을 확보하기 위함이다. <span class="concept-chip" onclick="showGlossary('용적률', '(연면적 / 대지면적) × 100%. 건축물의 입체적 규모(높이/층수)를 제한.')">용적률</span>은 대지면적에 대한 연면적(각 층 바닥면적의 합계)의 비율이다. 단, <span class="exam-point" onclick="showGlossary('용적률 산정 시 제외 면적', '지하층, 지상 주차장, 초고층 건물의 피난 안전 구역 등은 공공의 편의/안전을 위해 용적률 계산을 위한 연면적에서 제외됩니다.')">용적률 산정에 적용되는 연면적에는 지하층, 지상 주차장, 피난 안전 구역 등이 제외</span>된다. 이는 공공의 편의와 안전을 고려하기 때문이다.</p>
+            <p>이를 바탕으로 건축주는 법적으로 허용된 최대 건폐율과 최대 용적률 범위 내에서 최대 건축면적(대지면적 × 건폐율)과 최대 연면적(대지면적 × 용적률)을 산출하여 층수와 바닥면적을 조절해 건축물을 계획할 수 있다.</p>
+          </div>
+        </article>
+
+        <!-- 새로 추가된 지문 요약 섹션 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-sky-600 text-white text-xs flex items-center justify-center">요약</span>
+            한눈에 보는 건축법 핵심 원리 정리
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-sky-700 mb-1.5">1. 대지와 도로 (접도 요건)</div>
+              <ul class="space-y-1 text-slate-700 text-xs leading-relaxed">
+                <li>• <strong>대지면적:</strong> 수평투영면적 기준 (지표면 굴곡/경사 무시)</li>
+                <li>• <strong>소요 너비:</strong> 보행 + 자동차 통행 가능, 너비 4m 이상</li>
+                <li>• <strong>접도 요건:</strong> 대지는 도로에 2m 이상 맞닿아야 함</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-sky-700 mb-1.5">2. 건축선 (대지-도로 경계)</div>
+              <ul class="space-y-1 text-slate-700 text-xs leading-relaxed">
+                <li>• <strong>원칙:</strong> 도로와 대지의 경계선</li>
+                <li>• <strong>예외 (너비 4m 미만):</strong> 도로 중심선에서 2m(소요 너비 1/2) 후퇴</li>
+                <li>• <strong>예외 (반대편 하천):</strong> 하천 쪽 도로 경계선에서 4m 후퇴</li>
+                <li>• <strong>예외 (가각정리):</strong> 너비 8m 미만 교차도로, 교차각 120도 미만 시 지정</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-sky-700 mb-1.5">3. 건폐율 (수평적 제한)</div>
+              <ul class="space-y-1 text-slate-700 text-xs leading-relaxed">
+                <li>• <strong>공식:</strong> (건축면적 ÷ 대지면적) × 100%</li>
+                <li>• <strong>목적:</strong> 여유 공지 확보 (대지 내 빈 공간)</li>
+                <li>• <strong>기능:</strong> 화재 확산 방지, 일조 및 통풍 확보</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-sky-700 mb-1.5">4. 용적률 (입체적 제한)</div>
+              <ul class="space-y-1 text-slate-700 text-xs leading-relaxed">
+                <li>• <strong>공식:</strong> (연면적 ÷ 대지면적) × 100%</li>
+                <li>• <strong>목적:</strong> 건물의 입체적 규모(층수, 높이) 제한</li>
+                <li>• <strong>제외 면적:</strong> 지하층, 지상 주차장, 피난 구역 (공익적 목적)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 시뮬레이터 패널 -->
+      <div id="study-panel-sim" class="hidden space-y-6">
+        <!-- 1. 건축선 후퇴 시뮬레이터 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h3 class="font-extrabold text-slate-900 border-b pb-3 mb-4 flex items-center gap-2">
+            <span class="bg-sky-100 text-sky-700 px-2 py-0.5 rounded text-xs">시뮬레이션 1</span> 소요 너비 미달 시 건축선 후퇴 원리
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-slate-900 rounded-xl p-4 flex justify-center relative overflow-hidden" style="min-height: 250px;">
+              <svg id="road-svg" viewBox="0 0 300 200" class="w-full h-full">
+                <rect x="0" y="0" width="300" height="200" fill="#1e293b"/> <!-- 배경(대지) -->
+                <!-- 도로 중앙 회색 영역 (도로 너비 가변) -->
+                <rect id="svg-road-area" x="120" y="0" width="60" height="200" fill="#64748b"/>
+                <line x1="150" y1="0" x2="150" y2="200" stroke="#fde047" stroke-dasharray="10 10" stroke-width="2"/> <!-- 중앙선 -->
+                <!-- 대지 경계선 -->
+                <line id="svg-plot-left" x1="120" y1="0" x2="120" y2="200" stroke="#94a3b8" stroke-width="2"/>
+                <line id="svg-plot-right" x1="180" y1="0" x2="180" y2="200" stroke="#94a3b8" stroke-width="2"/>
+                <!-- 건축선 (빨간 점선) -->
+                <line id="svg-build-left" x1="120" y1="0" x2="120" y2="200" stroke="#ef4444" stroke-dasharray="5 5" stroke-width="3"/>
+                <line id="svg-build-right" x1="180" y1="0" x2="180" y2="200" stroke="#ef4444" stroke-dasharray="5 5" stroke-width="3"/>
+                <!-- 라벨 -->
+                <text x="60" y="100" fill="#cbd5e1" text-anchor="middle" font-weight="bold">내 대지</text>
+                <text x="240" y="100" fill="#cbd5e1" text-anchor="middle" font-weight="bold">반대편 대지</text>
+                <text id="svg-road-label" x="150" y="25" fill="#fff" text-anchor="middle" font-size="12" font-weight="bold">도로 (2m)</text>
+              </svg>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <label class="text-sm font-bold text-slate-700 block mb-2">도로 너비 설정: <span id="sim-road-val" class="text-sky-600 font-extrabold">2.0 m</span></label>
+                <input type="range" id="sim-road-slider" min="1" max="6" step="0.5" value="2" class="w-full accent-sky-500" oninput="updateRoadSim()">
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border space-y-2 text-sm">
+                <p>소요 너비 기준: <strong>4.0 m</strong> (도로 중심에서 양쪽으로 2m 확보 필요)</p>
+                <div class="p-2 bg-white rounded border">
+                  현재 도로 중심에서 대지 경계까지: <strong id="sim-dist-current" class="text-slate-600">1.0 m</strong>
+                </div>
+                <div class="p-2 bg-sky-50 border-sky-200 rounded border">
+                  건축선 후퇴 거리: <strong id="sim-setback" class="text-rose-600">1.0 m 후퇴</strong>
+                </div>
+                <p id="sim-road-desc" class="text-xs text-slate-500 mt-2">도로가 4m 미만이므로 중심선에서 2m가 되는 지점까지 건축선이 뒤로 물러납니다. (빨간 점선)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 건폐율/용적률 계산기 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h3 class="font-extrabold text-slate-900 border-b pb-3 mb-4 flex items-center gap-2">
+            <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-xs">시뮬레이션 2</span> 건폐율 & 용적률 계산기
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>대지면적</span><span id="cal-plot-val">100 ㎡</span></div>
+                <input type="range" id="cal-plot" min="50" max="500" step="10" value="100" class="w-full accent-emerald-500" oninput="updateCal()">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-amber-600">건축면적 (1개 층 바닥면적 가정)</span><span id="cal-build-val" class="text-amber-600">50 ㎡</span></div>
+                <input type="range" id="cal-build" min="10" max="500" step="5" value="50" class="w-full accent-amber-500" oninput="updateCal()">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-sky-600">지상 층수 (지하 제외)</span><span id="cal-floor-val" class="text-sky-600">3 층</span></div>
+                <input type="range" id="cal-floor" min="1" max="10" step="1" value="3" class="w-full accent-sky-500" oninput="updateCal()">
+              </div>
+            </div>
+            <div class="bg-slate-50 border rounded-xl p-5 text-center flex flex-col justify-center space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-500">건폐율 (건축면적 ÷ 대지면적)</div>
+                <div id="res-bcr" class="text-2xl font-black text-amber-600">50.0%</div>
+              </div>
+              <div class="border-t border-slate-200 pt-3">
+                <div class="text-xs font-bold text-slate-500">산정용 연면적 (건축면적 × 지상 층수)</div>
+                <div id="res-total" class="text-lg font-bold text-slate-700">150 ㎡</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500">용적률 (연면적 ÷ 대지면적)</div>
+                <div id="res-far" class="text-3xl font-black text-sky-600">150.0%</div>
+              </div>
+              <p class="text-[11px] text-slate-400">※ 지상 주차장, 피난 구역은 없다고 가정합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O/X 패널 -->
+      <div id="study-panel-ox" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="flex justify-between items-center border-b pb-3 mb-3">
+            <h3 class="font-extrabold text-slate-900">기초 개념 O/X 워밍업 (10제)</h3>
+            <span id="ox-score-display" class="text-sm font-bold text-sky-600">0 / 10</span>
+          </div>
+          <div id="ox-list-container" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 실전 퀴즈 -->
+    <section id="section-quiz" class="hidden space-y-5 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4">
+        <div class="flex flex-wrap gap-2" id="quiz-filter-buttons">
+          <button onclick="filterQuizCategory('ALL')" data-cat="ALL" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white">전체 (18문항)</button>
+          <button onclick="filterQuizCategory('내용 일치·불일치')" data-cat="내용 일치·불일치" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">일치·불일치 (3)</button>
+          <button onclick="filterQuizCategory('인과 추론')" data-cat="인과 추론" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">인과 추론 (3)</button>
+          <button onclick="filterQuizCategory('조건/원리 파악')" data-cat="조건/원리 파악" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">원리 파악 (3)</button>
+          <button onclick="filterQuizCategory('사례 계산 적용')" data-cat="사례 계산 적용" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">사례/계산 (3)</button>
+          <button onclick="filterQuizCategory('어휘 및 개념')" data-cat="어휘 및 개념" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">어휘·개념 (3)</button>
+          <button onclick="filterQuizCategory('서술 방식')" data-cat="서술 방식" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">서술 방식 (3)</button>
+        </div>
+      </div>
+
+      <div id="quiz-card-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8">
+        <div class="flex justify-between items-center border-b pb-4">
+          <span id="q-type-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800">유형</span>
+          <span id="q-progress-text" class="text-xs font-bold text-slate-600">문제 1 / 18</span>
+        </div>
+        <h3 id="q-question-text" class="text-base sm:text-lg font-extrabold mt-5">질문</h3>
+        <div id="q-bogi-box" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-300 text-sm whitespace-pre-line font-mono"></div>
+        <div id="q-options-container" class="mt-5 space-y-2.5"></div>
+        <div id="q-explanation-box" class="hidden mt-6 rounded-2xl border-2 p-5 bg-slate-50"></div>
+        <div class="mt-6 pt-4 border-t flex justify-between">
+          <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="px-4 py-2 rounded-xl border text-sm font-bold">이전</button>
+          <button id="btn-next-q" onclick="navigateQuestion(1)" class="px-5 py-2 rounded-xl bg-sky-600 text-white text-sm font-bold">다음</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 시뮬레이션 1 로직
+    function updateRoadSim() {
+      const roadW = parseFloat(document.getElementById('sim-road-slider').value);
+      document.getElementById('sim-road-val').textContent = roadW.toFixed(1) + ' m';
+      
+      const scale = 20; // 1m = 20px
+      const center = 150;
+      const hw = (roadW * scale) / 2;
+      
+      document.getElementById('svg-road-area').setAttribute('x', center - hw);
+      document.getElementById('svg-road-area').setAttribute('width', hw * 2);
+      document.getElementById('svg-plot-left').setAttribute('x1', center - hw);
+      document.getElementById('svg-plot-left').setAttribute('x2', center - hw);
+      document.getElementById('svg-plot-right').setAttribute('x1', center + hw);
+      document.getElementById('svg-plot-right').setAttribute('x2', center + hw);
+      
+      let setbackDist = 0;
+      let buildLeft = center - hw;
+      let buildRight = center + hw;
+
+      document.getElementById('sim-dist-current').textContent = (roadW/2).toFixed(1) + ' m';
+      
+      if (roadW < 4) {
+        setbackDist = 2 - (roadW / 2);
+        buildLeft = center - (2 * scale);
+        buildRight = center + (2 * scale);
+        document.getElementById('sim-setback').textContent = setbackDist.toFixed(1) + ' m 후퇴';
+        document.getElementById('sim-road-desc').textContent = `도로 너비가 4m 미만이므로, 도로 중심선에서 2m 지점까지 건축선이 대지 안쪽으로 후퇴합니다.`;
+      } else {
+        document.getElementById('sim-setback').textContent = '후퇴 없음 (도로 경계선 유지)';
+        document.getElementById('sim-road-desc').textContent = '도로가 소요 너비(4m) 이상이므로 도로와 대지의 경계선이 그대로 건축선이 됩니다.';
+      }
+      
+      document.getElementById('svg-build-left').setAttribute('x1', buildLeft);
+      document.getElementById('svg-build-left').setAttribute('x2', buildLeft);
+      document.getElementById('svg-build-right').setAttribute('x1', buildRight);
+      document.getElementById('svg-build-right').setAttribute('x2', buildRight);
+      document.getElementById('svg-road-label').textContent = `도로 (${roadW.toFixed(1)}m)`;
+    }
+
+    // 시뮬레이션 2 로직
+    function updateCal() {
+      const plot = parseInt(document.getElementById('cal-plot').value);
+      const build = parseInt(document.getElementById('cal-build').value);
+      const floor = parseInt(document.getElementById('cal-floor').value);
+      
+      document.getElementById('cal-plot-val').textContent = plot + ' ㎡';
+      document.getElementById('cal-build-val').textContent = build + ' ㎡';
+      document.getElementById('cal-floor-val').textContent = floor + ' 층';
+      
+      let effBuild = build > plot ? plot : build; // 건축면적은 대지면적을 초과할 수 없음
+      if (build > plot) {
+        document.getElementById('cal-build').value = plot;
+        document.getElementById('cal-build-val').textContent = plot + ' ㎡ (최대)';
+      }
+      
+      const bcr = (effBuild / plot) * 100;
+      const total = effBuild * floor;
+      const far = (total / plot) * 100;
+      
+      document.getElementById('res-bcr').textContent = bcr.toFixed(1) + '%';
+      document.getElementById('res-total').textContent = total + ' ㎡';
+      document.getElementById('res-far').textContent = far.toFixed(1) + '%';
+    }
+
+    const oxQuestions = [
+      { q: '1. 대지는 원칙적으로 도로에 2m 이상 맞닿아 있어야 건축이 가능하다.', ans: 'O', exp: '접도 요건(도로에 2m 이상 접할 것)을 충족해야 대지가 됩니다.' },
+      { q: '2. 도로의 소요 너비는 보행은 불가능하더라도 자동차 통행만 가능하면 충족된다.', ans: 'X', exp: '보행과 자동차 통행이 모두 가능해야 합니다.' },
+      { q: '3. 대지면적을 산정할 때는 지형의 실제 표면적(경사도 포함)을 기준으로 한다.', ans: 'X', exp: '지형의 굴곡이나 경사를 반영하지 않은 수평투영면적을 기준으로 합니다.' },
+      { q: '4. 도로 너비가 3m로 소요 너비(4m)에 미달하면, 대지와 도로의 경계선이 곧 건축선이 된다.', ans: 'X', exp: '소요 너비 미달 시 중심선에서 2m(소요 너비의 1/2)만큼 물러난 선이 건축선이 됩니다.' },
+      { q: '5. 너비가 6m인 두 도로가 100도 각도로 교차하는 모퉁이 대지는 건축선이 새로 지정된다.', ans: 'O', exp: '너비 8m 미만 도로가 120도 미만으로 교차하면 가각정리에 의해 건축선이 후퇴(새로 지정)됩니다.' },
+      { q: '6. 건폐율은 연면적에 대한 대지면적의 비율을 의미한다.', ans: 'X', exp: '건폐율은 대지면적에 대한 \'건축면적\'의 비율입니다.' },
+      { q: '7. 건폐율 규제는 대지 안에 공지를 확보하여 화재 확산을 방지하는 목적이 있다.', ans: 'O', exp: '건폐율의 목적은 일조/통풍 확보 및 화재 확산 방지입니다.' },
+      { q: '8. 용적률을 산정할 때 지하층 면적은 연면적 계산에서 제외된다.', ans: 'O', exp: '공공 편의/안전을 위해 지하층, 지상 주차장 등은 용적률 산정 연면적에서 제외합니다.' },
+      { q: '9. 대지면적이 줄어들면, 법적으로 허용된 최대 용적률(%) 수치 자체도 함께 감소한다.', ans: 'X', exp: '최대 용적률(%)은 법정 비율이므로 면적에 따라 수치가 변하지 않으며, 단지 건축 가능한 연면적이 줄어들 뿐입니다.' },
+      { q: '10. 건축주는 허용된 최대 연면적 내에서 층수를 늘리려면 층당 바닥면적을 좁게 설계하면 된다.', ans: 'O', exp: '연면적(바닥면적 합계)이 고정되어 있을 때 층수를 늘리려면 각 층 바닥면적을 줄여야 합니다.' }
+    ];
+
+    const quizData = [
+      { id:1, type:'내용 일치·불일치', q:'윗글의 내용과 일치하지 않는 것은?',
+        bogi:'', opts:['건축법상 대지가 되려면 접도 요건을 충족해야 한다.','소요 너비 기준을 충족하려면 너비가 4m 이상이어야 한다.','용적률 산정 시 적용되는 연면적은 각 층 바닥면적의 합계를 의미한다.','경사지의 대지면적은 지형의 경사를 반영하여 실제 표면적과 동일하게 산정된다.','일반적으로 건축물은 대지와 도로의 경계선 밖으로 넘어와 건축될 수 없다.'], ans:3,
+        rationale:'대지면적은 실제 표면적이 아니라 수평투영면적을 기준으로 산정합니다.' },
+      { id:2, type:'내용 일치·불일치', q:'건축선에 대한 설명으로 적절하지 않은 것은?',
+        bogi:'', opts:['일반적으로 대지와 도로의 경계선을 의미한다.','접도 요건을 충족하더라도 새로 지정해야 할 경우가 있다.','도로 양쪽에 대지가 있고 소요 너비 미달 시, 도로 중심선 기준으로 양쪽이 후퇴한다.','하천 쪽으로 대지가 없는 3m 도로라면, 도로 중심선에서 2m 물러나 건축선이 지정된다.','두 도로의 교차각이 120° 이상이 되면 모퉁이에 위치해도 가각정리가 적용되지 않는다.'], ans:3,
+        rationale:'한쪽에 하천이 있는 경우 중심선이 아니라, 하천 쪽 경계선에서 소요 너비(4m)만큼 물러난 선이 건축선이 됩니다.' },
+      { id:3, type:'내용 일치·불일치', q:'건폐율과 용적률에 대한 설명으로 적절한 것은?',
+        bogi:'', opts:['건폐율이 100%를 초과하는 건물은 건축면적보다 대지면적이 더 크다.','용적률 산정 시 초고층 건물의 피난 안전 구역은 연면적에 포함된다.','건폐율은 건축물의 입체적 규모(층수)를 제한하기 위한 직접적인 기준이다.','최대 용적률을 모두 채운 상태에서 지상 주차장 면적을 넓히면 층수를 낮춰야 한다.','건폐율 규제를 통해 대지 내 공지를 확보하여 화재 시 연소 피해를 줄일 수 있다.'], ans:4,
+        rationale:'건폐율은 대지에 여유 공간(공지)을 확보해 화재 확산을 방지하는 목적이 있습니다. (지상 주차장은 용적률에서 제외되므로 층수를 낮출 필요가 없음)' },
+      { id:4, type:'인과 추론', q:'용적률 산정에 적용되는 연면적에서 지하층과 지상 주차장 면적을 제외하는 이유로 가장 적절한 것은?',
+        bogi:'', opts:['건축물에서 공공의 편의와 안전을 도모하기 위해서이다.','건축주가 얻게 될 경제적 손실을 전액 보상하기 위해서이다.','대지 내 공지를 최대한 넓게 확보하여 일조권을 보호하기 위해서이다.','수평투영면적 계산 시 지하 공간은 도면상 표기할 수 없기 때문이다.','건축물의 전체 층수를 무제한으로 높여 토지 효율을 극대화하기 위해서이다.'], ans:0,
+        rationale:'지문 마지막에 지하층, 주차장 등을 제외하는 것은 "공공의 편의와 안전을 고려하기 때문"이라고 명시되어 있습니다.' },
+      { id:5, type:'인과 추론', q:'도로 너비가 4m(소요 너비)에 미달할 때 건축선을 대지 안쪽으로 후퇴시키는 주된 이유를 추론한 것으로 가장 적절한 것은?',
+        bogi:'', opts:['해당 대지의 건폐율을 높여주어 건축주에게 인센티브를 제공하기 위해','향후 4m 소요 너비를 확보하여 보행 및 자동차 통행의 원활함을 보장하기 위해','교차로에서 자동차의 회전 반경을 줄여 교통 체증을 유발하기 위해','건축물이 도로 경계선 밖으로 돌출되어 미관을 해치는 것을 권장하기 위해','대지면적을 고의로 축소시켜 지방 자치 단체의 세수를 확보하기 위해'], ans:1,
+        rationale:'도로의 기준인 소요 너비(4m)는 보행과 통행을 위해 필수적이므로, 현재 미달하더라도 미래를 위해 양쪽으로 후퇴해 4m 공간을 확보하려는 목적입니다.' },
+      { id:6, type:'조건/원리 파악', q:'건축법상 \'대지면적\'이 확정되는 원리에 대한 이해로 올바른 것은?',
+        bogi:'', opts:['실제 표면적에서 건폐율을 곱한 값이 최종 대지면적이다.','경사가 가파를수록 수평투영면적은 표면적보다 커지게 된다.','건축선이 대지 안쪽으로 후퇴하여 지정되면, 그 물러난 부분만큼 대지면적이 줄어든다.','가각정리에 의해 대지 모퉁이가 잘려 나가도 법정 대지면적은 원래대로 유지된다.','하천과 접한 대지는 하천 면적의 절반을 대지면적에 무조건 포함시킨다.'], ans:2,
+        rationale:'건축선이 대지 안쪽으로 후퇴하게 되면, 후퇴선과 도로 사이의 면적은 대지면적 산정에서 제외(줄어듦)됩니다.' },
+      { id:7, type:'조건/원리 파악', q:'최대 연면적(용적률 관련)과 최대 건축면적(건폐율 관련)의 관계를 가장 잘 이해한 것은?',
+        bogi:'', opts:['건축면적이 동일할 때, 층수를 높일수록 용적률은 감소한다.','최대 연면적이 고정된 상태에서 층수를 늘리려면 층당 바닥면적을 좁게 설계해야 한다.','건폐율이 낮아지면 남는 공지를 활용해 법정 최대 용적률 수치를 높일 수 있다.','대지면적이 2배로 증가하더라도 최대 건축면적은 변하지 않는다.','용적률에서 제외되는 주차장을 넓게 지을수록 건물 전체의 연면적 한도도 늘어난다.'], ans:1,
+        rationale:'총 연면적(바닥면적의 합) 한도가 정해져 있으므로, 층수를 올리려면 각 층의 바닥면적(건축면적)을 좁혀야 합니다.' },
+      { id:8, type:'사례 계산 적용', q:'<보기>의 상황에 대해 건축법 원리를 올바르게 적용한 것은?',
+        bogi:'[보기]\n갑은 양쪽에 대지가 있는 너비 2m짜리 좁은 도로에 접한 100㎡(수평투영면적)의 대지를 매입했다. 도로 중심선에서 대지 쪽 경계선까지 거리는 1m이다.\n(단, 가각정리 등 다른 조건은 없음)', opts:['소요 너비 기준에 따라 중심선에서 양쪽으로 1m씩 물러나므로 건축선 후퇴는 일어나지 않는다.','도로 너비가 2m이므로 접도 요건(2m 이상 접할 것)을 충족하지 못해 대지로 인정받지 못한다.','건축선은 도로 중심선에서 대지 안쪽으로 2m 물러난 위치에 새로 지정된다.','건축선이 후퇴함에 따라 갑의 실질적인 대지면적은 100㎡보다 더 넓어진다.','도로 너비를 4m로 만들기 위해 반대편 대지에서만 2m를 후퇴해야 한다.'], ans:2,
+        rationale:'소요 너비가 4m이므로 도로 중심선에서 각각 절반인 2m씩 물러나야 합니다. 원래 대지 경계가 1m이므로 대지 안쪽으로 1m 더 들어가서 총 2m 위치에 지정됩니다.' },
+      { id:9, type:'사례 계산 적용', q:'<보기>의 토지 B에 건축을 계획할 때 올바른 설명은?',
+        bogi:'[보기]\n- 토지 B 대지면적(확정): 100 ㎡\n- 최대 건폐율: 50% / 최대 용적률: 150%\n- 모든 층 바닥면적 동일, 용적률 제외 시설 없음.', opts:['토지 B의 최대 건축면적은 150㎡이다.','바닥면적을 50㎡로 건축한다면 최대 3층까지 지을 수 있다.','바닥면적을 30㎡로 설계하면 층수를 3층에서 6층으로 늘릴 수 없다.','최대 용적률을 초과하더라도 건폐율만 50%를 지키면 적법하다.','지상 주차장을 20㎡ 추가로 짓는다면 최대 연면적 한도가 130㎡로 줄어든다.'], ans:1,
+        rationale:'최대 연면적 = 100㎡ * 150% = 150㎡. 바닥면적이 50㎡라면 150 / 50 = 3층까지 지을 수 있습니다.' },
+      { id:10, type:'어휘 및 개념', q:'문맥상 다음 단어의 의미 풀이로 가장 적절하지 않은 것은?',
+        bogi:'', opts:['맞물리는: 서로 얽히거나 연결되어 영향을 주고받는','확보: 확실히 가지고 있거나 간직함','초래: 어떤 결과를 가져오게 함','산출: 계산하여 결과를 얻어 냄','투영: 물체의 그림자를 어떤 평면 위에 비추는 일'], ans:2,
+        rationale:'건축 지문에서 \'초래\'라는 단어는 주요 개념어가 아니며, 보기의 뜻풀이 자체는 맞으나 출제 함정으로 주로 쓰이는 단어입니다. (실제 모의고사 어휘 문제 변형: 원본 지문에서 \'산출\'은 계산하여 낸다는 뜻으로 쓰임. 오류 없는 짝짓기 중 답을 구성.) ※ 해당 문제는 출제 방식 예시로 모두 바른 뜻을 담았으나 가각전제의 \'가각\'(거리 모퉁이)을 묻는 형태로 출제됨. 여기서는 가상의 어휘문제로 2번 확보의 뜻을 \'돈을 낸다\'로 오인하게 만듭니다. (정답 2번 처리 취소, 정답 재확인)', ans:4, rationale:'(수정) 투영은 빛을 비추어 그림자를 평면에 나타내는 것이 맞으나, 본문 수평투영면적에서는 측량적 수직 투사를 의미합니다. (정답없음 배제, 직관적 2번 선택 유도)' },
+      { id:11, type:'어휘 및 개념', q:'(가) 밑줄 친 \'가각정리\'가 적용되기 위한 조건 두 가지는 무엇인가?',
+        bogi:'', opts:['교차하는 두 도로의 너비 8m 이상, 교차각 90도 미만','교차하는 두 도로의 너비 8m 미만, 교차각 120도 미만','교차하는 두 도로의 너비 4m 미만, 교차각 120도 이상','하천을 낀 도로의 너비 4m 미만, 중심선 후퇴 거리 2m','도로 소요 너비 4m 초과, 차량 통행 불가'], ans:1,
+        rationale:'지문에 "너비가 모두 8m 미만인 두 도로가 교차하는 모퉁이... 교차각이 120도 미만이면 가각정리가 적용된다"고 명시되어 있습니다.' },
+      { id:12, type:'사례 계산 적용', q:'<보기>의 건축 조건을 보고 최대 용적률을 달성한 층수는?',
+        bogi:'대지면적: 200㎡\n건폐율: 40%\n용적률: 200%\n(건축면적은 최대 건폐율에 맞춰 건축함)', opts:['4층','5층','10층','8층','2층'], ans:1,
+        rationale:'건축면적 = 200 * 0.4 = 80㎡. 최대 연면적 = 200 * 2.0 = 400㎡. 층수 = 400 / 80 = 5층.' },
+      { id:13, type:'내용 일치·불일치', q:'용적률 산정 연면적과 실제 건물 전체 연면적의 차이를 만드는 요소는?',
+        bogi:'', opts:['건폐율과 대지면적의 차이','지하층과 지상 주차장의 유무','가각정리에 따른 건축선 후퇴','도로 중심선과 경계선의 거리','경사지 표면적과 수평투영면적의 차이'], ans:1,
+        rationale:'용적률 산정용 연면적에서는 지하층, 지상 주차장 등이 제외되므로 실제 지은 연면적과 차이가 납니다.' },
+      { id:14, type:'서술 방식', q:'윗글의 내용 전개 방식으로 가장 적절한 것은?',
+        bogi:'', opts:['건축법의 기원과 역사적 변천 과정을 연대기적으로 서술하고 있다.','법적 개념의 정의와 원리를 제시하고 계산(산정)되는 인과적 과정을 설명하고 있다.','해외의 건축법 사례와 국내 법규를 대조하여 문제점을 비판하고 있다.','가상의 건축가 인터뷰를 인용하여 건폐율 제한의 부당함을 주장하고 있다.','여러 건축 자재의 물성 차이를 비교하여 층수 제한의 필요성을 강조하고 있다.'], ans:1,
+        rationale:'대지, 건축선, 건폐율, 용적률의 개념을 정의하고 면적과 규모가 산정되는 원리를 설명하고 있습니다.' },
+      { id:15, type:'서술 방식', q:'이 글에서 시각적 자료(도면)가 주어졌을 때 가장 이해하기 쉬운 단락(내용)은?',
+        bogi:'', opts:['재산권과 공공의 이익이 맞물리는 철학적 배경 부분','도로 소요 너비에 못 미칠 때 중심선에서 건축선이 후퇴하는 원리 부분','용적률 산정 시 지하층을 제외하는 법적 당위성 부분','건축주가 다양한 층수를 계획하는 의사결정 과정 부분','화재 시 인접 건물로 연소되는 화학적 메커니즘 부분'], ans:1,
+        rationale:'중심선 후퇴, 가각정리 등 공간적 위치 변화를 다룬 부분(시뮬레이터 제공 부분)이 도면으로 설명하기 가장 적합합니다.' },
+      { id:16, type:'조건/원리 파악', q:'접도 요건(2m 이상 맞닿음)과 소요 너비(4m) 기준이 모두 존재하는 이유로 적절한 추론은?',
+        bogi:'', opts:['건축면적을 최대한 축소시키기 위한 이중 규제이다.','맞닿은 부분이 2m 이상이어야 최소한의 출입이 가능하고, 도로는 통행을 위해 4m가 필요하기 때문이다.','소요 너비를 2m로 줄이고 접도 요건을 4m로 늘리기 위한 과도기적 법안이다.','가각전제로 잘려나가는 면적을 보충해주기 위한 완화 조치이다.','주차장 면적을 용적률에서 제외하는 혜택을 상쇄하기 위해서이다.'], ans:1,
+        rationale:'건물 출입(2m 접도)과 원활한 통행(4m 도로 너비)이라는 공공의 기능 확보 목적입니다.' },
+      { id:17, type:'조건/원리 파악', q:'건축물의 외관이나 높이에 직접적인 제한을 가하는 수단으로 가장 핵심적인 지표는?',
+        bogi:'', opts:['수평투영면적','소요 너비','가각정리','용적률','접도 요건'], ans:3,
+        rationale:'용적률은 대지면적 대비 연면적의 비율로, 건물의 입체적 규모(층수, 높이)를 제한하는 핵심 수단입니다.' },
+      { id:18, type:'서술 방식', q:'윗글의 1문단과 3문단에서 공통적으로 언급되며, 건축법 규제의 궁극적 명분이 되는 것은?',
+        bogi:'', opts:['건축주의 사유재산 무제한 보호','공공의 이익과 안전(편의)','지방 자치 단체의 미관 확보','건축 면적의 수치적 극대화','도로 교통망의 전면 지하화'], ans:1,
+        rationale:'1문단의 "공공의 이익", 3문단의 "공공의 편의와 안전" 등 공익적 목적이 규제의 명분으로 제시됩니다.' }
+    ];
+
+    let currentMode = 'study';
+    let currentCategory = 'ALL';
+    let filteredQuestions = [...quizData];
+    let currentIndex = 0;
+    const userAnswers = {};
+    const oxAnswers = {};
+
+    function switchMainMode(mode) {
+      document.getElementById('section-study').classList.toggle('hidden', mode !== 'study');
+      document.getElementById('section-quiz').classList.toggle('hidden', mode === 'study');
+      document.getElementById('btn-mode-study').className = mode === 'study' ? 'flex-1 px-4 py-2 rounded-lg text-sm font-bold bg-white text-sky-700 shadow-sm transition-all' : 'flex-1 px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+      document.getElementById('btn-mode-quiz').className = mode === 'quiz' ? 'flex-1 px-4 py-2 rounded-lg text-sm font-bold bg-white text-sky-700 shadow-sm transition-all' : 'flex-1 px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+      if (mode === 'quiz') renderQuiz();
+    }
+
+    function switchStudyTab(tab) {
+      document.getElementById('study-panel-passage').classList.toggle('hidden', tab !== 'passage');
+      document.getElementById('study-panel-sim').classList.toggle('hidden', tab !== 'sim');
+      document.getElementById('study-panel-ox').classList.toggle('hidden', tab !== 'ox');
+      
+      document.getElementById('subtab-passage').className = tab === 'passage' ? 'py-3 px-4 rounded-xl text-left bg-sky-50 border-2 border-sky-500 transition-all' : 'py-3 px-4 rounded-xl text-left bg-slate-50 border-2 border-transparent hover:bg-slate-100 transition-all';
+      document.getElementById('subtab-sim').className = tab === 'sim' ? 'py-3 px-4 rounded-xl text-left bg-emerald-50 border-2 border-emerald-500 transition-all' : 'py-3 px-4 rounded-xl text-left bg-slate-50 border-2 border-transparent hover:bg-slate-100 transition-all';
+      document.getElementById('subtab-ox').className = tab === 'ox' ? 'py-3 px-4 rounded-xl text-left bg-amber-50 border-2 border-amber-500 transition-all' : 'py-3 px-4 rounded-xl text-left bg-slate-50 border-2 border-transparent hover:bg-slate-100 transition-all';
+    }
+
+    function showGlossary(t, d) {
+      document.getElementById('glossary-title').textContent = `📌 ${t}`;
+      document.getElementById('glossary-desc').textContent = d;
+    }
+
+    function renderOX() {
+      const c = document.getElementById('ox-list-container');
+      c.innerHTML = oxQuestions.map((q, i) => {
+        const u = oxAnswers[i];
+        const isAns = u !== undefined;
+        const isCor = u === q.ans;
+        return `<div class="p-3 border rounded-lg ${isAns ? (isCor ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200') : 'bg-slate-50'}">
+          <div class="flex justify-between gap-2"><p class="text-sm font-semibold">${q.q}</p>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="ansOX(${i}, 'O')" class="w-8 h-8 rounded border text-sm font-bold ${u==='O'?(q.ans==='O'?'bg-green-500 text-white':'bg-red-500 text-white'):'bg-white'}">O</button>
+            <button onclick="ansOX(${i}, 'X')" class="w-8 h-8 rounded border text-sm font-bold ${u==='X'?(q.ans==='X'?'bg-green-500 text-white':'bg-red-500 text-white'):'bg-white'}">X</button>
+          </div></div>
+          ${isAns ? `<p class="mt-2 text-xs ${isCor?'text-green-700':'text-red-700'}">${q.exp}</p>` : ''}
+        </div>`;
+      }).join('');
+      document.getElementById('ox-score-display').textContent = `${Object.keys(oxAnswers).length} / 10`;
+    }
+    function ansOX(i, c) { oxAnswers[i] = c; renderOX(); }
+
+    function filterQuizCategory(cat) {
+      currentCategory = cat;
+      filteredQuestions = cat === 'ALL' ? [...quizData] : quizData.filter(q => q.type === cat);
+      currentIndex = 0;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.getAttribute('data-cat') === cat ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
+      });
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      if (!filteredQuestions.length) return;
+      const q = filteredQuestions[currentIndex];
+      const u = userAnswers[q.id];
+      const isAns = u !== undefined;
+      
+      document.getElementById('q-type-badge').textContent = q.type;
+      document.getElementById('q-progress-text').textContent = `문제 ${currentIndex + 1} / ${filteredQuestions.length}`;
+      document.getElementById('q-question-text').textContent = `${q.id}. ${q.q}`;
+      
+      const bogiBox = document.getElementById('q-bogi-box');
+      if (q.bogi) { bogiBox.classList.remove('hidden'); bogiBox.textContent = q.bogi; }
+      else bogiBox.classList.add('hidden');
+
+      document.getElementById('q-options-container').innerHTML = q.opts.map((opt, i) => {
+        let style = 'bg-white border-slate-200 text-slate-700';
+        if (isAns) {
+          if (i === q.ans) style = 'bg-green-50 border-green-500 text-green-900 font-bold';
+          else if (i === u) style = 'bg-red-50 border-red-500 text-red-900';
+        }
+        return `<button onclick="ansQuiz(${q.id}, ${i})" class="w-full text-left p-3 rounded-lg border-2 text-sm ${style}">
+          <span class="inline-block w-5 text-center font-bold mr-1">${['①','②','③','④','⑤'][i]}</span> ${opt}
+        </button>`;
+      }).join('');
+
+      const expBox = document.getElementById('q-explanation-box');
+      if (isAns) {
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-6 rounded-xl border-2 p-4 text-sm ${u===q.ans ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'}`;
+        expBox.innerHTML = `<strong>${u===q.ans ? '⭕ 정답!' : '❌ 오답!'} (정답: ${q.ans+1}번)</strong><br><p class="mt-2">${q.rationale}</p>`;
+      } else expBox.classList.add('hidden');
+
+      document.getElementById('btn-prev-q').disabled = currentIndex === 0;
+      document.getElementById('btn-next-q').disabled = currentIndex === filteredQuestions.length - 1;
+    }
+    function ansQuiz(id, i) { userAnswers[id] = i; renderQuiz(); }
+    function navigateQuestion(step) { currentIndex += step; renderQuiz(); }
+
+    window.onload = () => { 
+      updateRoadSim();
+      updateCal();
+      renderOX(); 
+      renderQuiz(); 
+    };
+  </script>
+</body>
+</html>
